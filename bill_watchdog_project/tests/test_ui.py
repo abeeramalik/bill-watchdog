@@ -22,6 +22,12 @@ def test_read_button_disabled_until_a_file_is_chosen(app):
     assert app.button(key="read").disabled
 
 
+def test_manual_fields_appear_only_after_pressing_add_manually(app):
+    assert not app.number_input
+    app.button(key="add_manual").click().run()
+    assert app.number_input(key="in_units").value == 0
+
+
 def test_sample_bill_needs_no_action_and_can_be_saved(app):
     app.button(key="load_sample").click().run()
     app.button(key="check").click().run()
@@ -40,6 +46,7 @@ def test_inflated_total_is_flagged_with_placeholder_letter(app):
 
 
 def test_empty_input_shows_a_warning_not_a_verdict(app):
+    app.button(key="add_manual").click().run()
     app.button(key="check").click().run()
     assert any("at least the units" in e.value for e in app.error)
 
@@ -94,6 +101,8 @@ def test_delete_my_data_wipes_the_form_the_result_and_the_history(public_app):
     public_app.button(key="check").click().run()
     public_app.button(key="save").click().run()
     public_app.button(key="wipe").click().run()
+    assert not public_app.number_input                          # back to the upload-only screen
+    public_app.button(key="add_manual").click().run()
     assert public_app.number_input(key="in_units").value == 0
     assert not any("No action" in s.value for s in public_app.success)
     assert any("No saved bills yet" in i.value for i in public_app.info)
