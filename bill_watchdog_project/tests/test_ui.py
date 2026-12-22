@@ -28,6 +28,14 @@ def test_manual_fields_appear_only_after_pressing_add_manually(app):
     assert app.number_input(key="in_units").value == 0
 
 
+def test_details_stay_hidden_until_asked_for(app):
+    app.button(key="load_sample").click().run()
+    app.button(key="check").click().run()
+    assert not any("Line-by-line" in m.value for m in app.markdown)
+    app.button(key="details").click().run()
+    assert any("Line-by-line" in m.value for m in app.markdown)
+
+
 def test_sample_bill_needs_no_action_and_can_be_saved(app):
     app.button(key="load_sample").click().run()
     app.button(key="check").click().run()
@@ -123,6 +131,7 @@ def test_sessions_do_not_share_history(tmp_path, monkeypatch):
 def test_the_user_is_told_which_rules_were_used_and_that_they_are_unverified(app):
     app.button(key="load_sample").click().run()
     app.button(key="check").click().run()
+    app.button(key="details").click().run()
     md = " ".join(m.value for m in app.markdown)
     assert "Not fully verified" in md and "slab_rates" in md and "nepra.org.pk" in md
 
@@ -131,6 +140,7 @@ def test_a_month_with_no_rules_is_checked_on_arithmetic_only(app):
     app.button(key="load_sample").click().run()
     app.text_input(key="in_month").set_value("2027-03").run()
     app.button(key="check").click().run()
+    app.button(key="details").click().run()
     assert any("No tariff rules cover" in i.value for i in app.info)
     assert any("No action" in s.value for s in app.success)
 

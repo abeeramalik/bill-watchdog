@@ -46,7 +46,7 @@ def _run(cmd):
                 "pdftoppm": "This PDF has no text layer (it is a scan). Upload a photo or "
                             "screenshot (PNG/JPG) of the bill instead."}.get(cmd[0], "Install it first.")
         raise RuntimeError(f"'{cmd[0]}' was not found. {hint}")
-    r = subprocess.run([exe] + cmd[1:], capture_output=True, text=True,
+    r = subprocess.run([exe] + cmd[1:], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=int(os.environ.get("BILL_WATCHDOG_OCR_TIMEOUT", "120")))
     return r.stdout
 
@@ -440,5 +440,3 @@ def bill_from_fields(f):
     if f.get("month"):
         bill["month"] = f["month"]
     return bill
-
-

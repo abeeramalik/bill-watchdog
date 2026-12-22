@@ -74,6 +74,7 @@ def test_a_published_rule_set_reaches_the_running_app(tmp_path, monkeypatch):
         at.button(key="load_sample").click().run()
         at.text_input(key="in_month").set_value("2026-11").run()
         at.button(key="check").click().run()
+        at.button(key="details").click().run()
         return at
 
     # before publishing: November has no rules, the app says so and still checks the arithmetic
