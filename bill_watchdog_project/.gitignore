@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/*.db
+.DS_Store
+
+# --- privacy: never commit real bills, secrets or local data ---
+.streamlit/secrets.toml
+data/rules_cache.json
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+bills/
+uploads/

@@ -1,0 +1,108 @@
+{
+  "settings": {
+    "train_samples": 30000,
+    "val_samples": 3000,
+    "wide_samples": 15000,
+    "wide_val": 1500,
+    "old_samples": 12000,
+    "epochs": 6,
+    "batch": 128,
+    "lr": 0.0006,
+    "init_from": "/home/claude/meter_cache/base_v1.weights.h5",
+    "tag": "v2",
+    "cache": "/home/claude/meter_cache",
+    "out": "/home/claude/bill_watchdog_project/bill_watchdog/meter/weights/meter_cnn_v2.npz",
+    "max_seconds": 235.0
+  },
+  "original_style_validation": {
+    "overall": {
+      "sequence_accuracy": 0.9256666666666666,
+      "character_accuracy": 0.9775826207534088,
+      "n": 3000
+    },
+    "by_hardness": {
+      "0.1": {
+        "sequence_accuracy": 0.9960732984293194,
+        "character_accuracy": 0.9992718004733296,
+        "n": 764
+      },
+      "0.35": {
+        "sequence_accuracy": 0.9812583668005355,
+        "character_accuracy": 0.9961046188091264,
+        "n": 747
+      },
+      "0.6": {
+        "sequence_accuracy": 0.9317211948790897,
+        "character_accuracy": 0.9834743261853236,
+        "n": 703
+      },
+      "0.9": {
+        "sequence_accuracy": 0.7989821882951654,
+        "character_accuracy": 0.9336626676076217,
+        "n": 786
+      }
+    }
+  },
+  "wide_style_validation": {
+    "overall": {
+      "sequence_accuracy": 0.696,
+      "character_accuracy": 0.8750810860902604,
+      "n": 1500
+    },
+    "by_hardness": {
+      "0.1": {
+        "sequence_accuracy": 0.937888198757764,
+        "character_accuracy": 0.9884516680923866,
+        "n": 322
+      },
+      "0.35": {
+        "sequence_accuracy": 0.8651399491094147,
+        "character_accuracy": 0.9644886363636364,
+        "n": 393
+      },
+      "0.6": {
+        "sequence_accuracy": 0.6442786069651741,
+        "character_accuracy": 0.8631178707224335,
+        "n": 402
+      },
+      "0.9": {
+        "sequence_accuracy": 0.3733681462140992,
+        "character_accuracy": 0.6993440233236151,
+        "n": 383
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.091737747192383,
+      "val_loss": 1.4904625415802002
+    },
+    {
+      "epoch": 2,
+      "loss": 1.8221381902694702,
+      "val_loss": 1.3798518180847168
+    },
+    {
+      "epoch": 3,
+      "loss": 1.723626971244812,
+      "val_loss": 1.3485541343688965
+    },
+    {
+      "epoch": 4,
+      "loss": 1.7152374982833862,
+      "val_loss": 1.3408336639404297
+    },
+    {
+      "epoch": 5,
+      "loss": 1.5851186513900757,
+      "val_loss": 1.3096190690994263
+    },
+    {
+      "epoch": 6,
+      "loss": 1.5524815320968628,
+      "val_loss": 1.3068071603775024
+    }
+  ],
+  "numpy_vs_keras_max_difference": 2.288818359375e-05
+}

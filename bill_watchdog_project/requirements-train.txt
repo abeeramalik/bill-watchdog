@@ -1,0 +1,3 @@
+# only needed to TRAIN the meter CNN (use Google Colab); running the app needs just requirements.txt
+-r requirements.txt
+tensorflow

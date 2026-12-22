@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "disco-a1a-unprotected-2026-08-to-10",
+  "title": "Domestic A-1a, unprotected, uniform DISCO tariff (tested on MEPCO bills, Aug-Oct 2026)",
+  "effective_from": "2026-08",
+  "effective_to": "2026-10",
+  "published": "2026-10-24",
+  "verified": false,
+  "verified_components": [
+    "slab_rates",
+    "fixed_charges"
+  ],
+  "unverified_components": [
+    "fc_surcharge",
+    "quarterly_adjustment",
+    "taxes",
+    "fuel_adjustment"
+  ],
+  "verification_note": "Slab rates and fixed charges (per sanctioned kW) match NEPRA's decision of 11 Feb 2026 (GoP applicable uniform tariff, Annex A-1 / C), read on 2026-10-24. The financing surcharge, quarterly adjustments, taxes and monthly fuel adjustment come from third-party sites and are NOT verified, so this set is marked unverified: the app shows tariff estimates as information only and never suggests a complaint from them.",
+  "sources": [
+    {
+      "title": "NEPRA decision TRF-100: rationalization of tariff of XWDISCOs and K-Electric (11 Feb 2026)",
+      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
+      "checked": "2026-10-24",
+      "covers": [
+        "slab_rates",
+        "fixed_charges"
+      ]
+    },
+    {
+      "title": "Third-party tariff guide (surcharge, quarterly adjustments; secondary source)",
+      "url": "https://www.ebillpakistan.pk/electricity-tariff",
+      "checked": "2026-10-24",
+      "covers": [
+        "fc_surcharge",
+        "quarterly_adjustment"
+      ]
+    }
+  ],
+  "tariff": {
+    "utility": "Uniform DISCO tariff (MEPCO, K-Electric, ...)",
+    "category": "residential_unprotected",
+    "mode": "flat",
+    "tolerance_rs": 1.0,
+    "slabs": [
+      {
+        "upto": 100,
+        "rate": 22.44
+      },
+      {
+        "upto": 200,
+        "rate": 28.91
+      },
+      {
+        "upto": 300,
+        "rate": 33.1
+      },
+      {
+        "upto": 400,
+        "rate": 36.46
+      },
+      {
+        "upto": 500,
+        "rate": 38.95
+      },
+      {
+        "upto": 600,
+        "rate": 40.22
+      },
+      {
+        "upto": 700,
+        "rate": 41.85
+      },
+      {
+        "upto": null,
+        "rate": 47.2
+      }
+    ],
+    "fixed_charge_per_kw": [
+      {
+        "upto": 100,
+        "rs": 275
+      },
+      {
+        "upto": 200,
+        "rs": 300
+      },
+      {
+        "upto": 300,
+        "rs": 350
+      },
+      {
+        "upto": 400,
+        "rs": 400
+      },
+      {
+        "upto": 500,
+        "rs": 500
+      },
+      {
+        "upto": 600,
+        "rs": 675
+      },
+      {
+        "upto": 700,
+        "rs": 675
+      },
+      {
+        "upto": null,
+        "rs": 675
+      }
+    ],
+    "taxes": [
+      {
+        "name": "electricity_duty",
+        "rate_percent": 1.5,
+        "base": [
+          "energy",
+          "fixed",
+          "fca"
+        ]
+      },
+      {
+        "name": "gst",
+        "rate_percent": 18.0,
+        "base": [
+          "energy",
+          "fixed",
+          "fca",
+          "electricity_duty"
+        ]
+      }
+    ]
+  },
+  "extras": {
+    "fc_surcharge_per_unit": 3.23,
+    "fuel_adjustment_by_bill_month": {
+      "2026-09": 2.0581
+    },
+    "qta_candidates": {
+      "debit +0.5194": 0.5194,
+      "credit -1.9857": -1.9857
+    },
+    "duty_percent": 1.5,
+    "gst_percent": 18.0
+  }
+}

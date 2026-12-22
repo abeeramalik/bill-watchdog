@@ -1,0 +1,10 @@
+# Hardened defaults for a public deployment.
+[server]
+maxUploadSize = 10            # MB; matches privacy.MAX_UPLOAD_BYTES
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false      # no usage analytics from Streamlit
+
+[client]
+toolbarMode = "minimal"

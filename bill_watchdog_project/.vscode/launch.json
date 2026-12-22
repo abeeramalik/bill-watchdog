@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run the app (Streamlit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Demo (terminal)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bill_watchdog",
+      "args": ["demo"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Read a bill with OCR (asks for the file)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bill_watchdog",
+      "args": ["ocr", "${input:billFile}"],
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    { "id": "billFile", "type": "promptString", "description": "Path to a bill PDF or image" }
+  ]
+}
