@@ -89,7 +89,7 @@ def test_the_public_notice_does_not_overclaim():
     assert "sent to any AI service" in t and "never your name" in privacy.privacy_text(True, ai_enabled=True)
     assert "Everything runs on this computer" in privacy.short_notice(False)
     assert "never read" not in privacy.short_notice(False)       # the reader DOES see the whole page
-    assert "only the numbers are kept" in privacy.short_notice(False)
+    assert "Only the numbers are saved" in privacy.short_notice(False)
 
 
 def test_the_privacy_document_matches_what_the_app_shows():
@@ -124,4 +124,4 @@ def test_the_identifier_pattern_still_catches_real_ids_but_not_decimals_or_the_d
     assert re.search(pat, "reference 0" + "1151250030900 here")          # a 14-digit reference number
     assert re.search(pat, "id: 36" + "30329712603")                      # a CNIC without dashes
     assert not re.search(pat, '"sequence_accuracy": 0.9986910994764397')   # a decimal
-    assert not re.search(pat, 'rng.choice("0123456789")')                 # the digit alphabet
+    assert not re.search(pat, 'rng.choice("0123456789")')                 # the digit alphabe

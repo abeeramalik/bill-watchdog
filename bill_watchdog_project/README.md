@@ -4,6 +4,7 @@ Checks an electricity bill's arithmetic and tariff, and suggests a complaint **o
 is something worth complaining about**. Built for MEPCO's bill layout (A-1a domestic).
 
 - Reads a bill from a PDF or photo and fills in the numbers (you confirm them).
+- Fills your name and reference number into the complaint letter, without saving them.
 - **Certain errors** (the bill contradicts its own arithmetic) -> drafts a complaint letter.
 - **Tariff doubts** -> only ever a polite request for an itemised breakdown, and only when the
   rules for that month are *verified*. Unverified rules inform, they never accuse.
@@ -28,7 +29,7 @@ bill_watchdog_project/
 │   ├── samples.py            real bills, numbers only (used by tests)
 │   └── __main__.py           command line
 ├── published_rules/index.json   rule sets the deployed app downloads (RULES_URL)
-├── tests/                    103 tests, incl. regression tests from 5 real bills
+├── tests/                    133 tests, incl. regression tests from 5 real bills
 ├── docs/                     DEPLOYMENT, MAINTAINING_RULES, PRIVACY, DESIGN_NOTES
 ├── .streamlit/config.toml    hardened defaults (10 MB upload cap, XSRF, no analytics)
 ├── packages.txt              apt package for hosting (tesseract-ocr)
@@ -37,10 +38,10 @@ bill_watchdog_project/
 
 ## Run it locally (Windows)
 1. Install **Python 3.11 or newer** (tick *Add Python to PATH*) and VS Code with the **Python** extension.
-   Tested on Linux with Python 3.12, 3.13, 3.14 and a 3.15 beta (all 103 tests pass). Not yet tested on Windows.
+   Tested on Linux with Python 3.12, 3.13, 3.14 and a 3.15 beta (all 133 tests pass). Not yet tested on Windows.
    If `pip install` fails with "Failed building wheel" or "Microsoft Visual C++ 14.0 is required", your Python
    is too new for one of the libraries: install Python 3.13 next to it and use `py -3.13 -m venv .venv`.
-2. Unzip, then **File -> Open Folder** -> `bill_watchdog_project`.
+2. Download or clone the project, then **File -> Open Folder** -> `bill_watchdog_project`.
 3. In the VS Code terminal:
    ```
    python -m venv .venv
@@ -48,13 +49,13 @@ bill_watchdog_project/
    pip install -r requirements-dev.txt
    streamlit run app.py
    ```
-4. Click **Load sample bill**, then **Check my bill**. Upload your own PDF next.
+4. Click **Sample bill**, then **Check my bill**. Upload your own PDF next.
 5. **What each kind of bill needs** (all installed by `pip install`, except Tesseract):
    - **PDF you downloaded from the company's website** (text can be selected): nothing extra.
    - **Photo, screenshot, or a PDF that is only a picture (a scan):** install **Tesseract** from
      https://github.com/UB-Mannheim/tesseract/wiki (64-bit installer, keep the default folder;
      the app finds it by itself). Then restart the app.
-   After uploading, press **Read uploaded bill**, compare every number with your bill, and tick the
+   After uploading, press **Read bill**, compare every number with your bill, and tick the
    confirmation box if asked, then press **Check my bill**.
 
 Mac/Linux: activate with `source .venv/bin/activate`; `brew install tesseract` or
@@ -114,7 +115,7 @@ python -m bill_watchdog.meter.train --old-samples 12000 --wide-samples 15000 --e
 Results so far (see `bill_watchdog/meter/weights/*.json`): whole-number accuracy on synthetic validation images is
 92.5% for the original style; on the harder wide style, fine-tuning raised it from 57.7% to 69.6%. On three real
 meter photographs the CNN reads 1 of 3 correctly (Tesseract: 0 of 3). This is a very small test set and the
-synthetic-to-real gap is the main limitation; see the report.
+synthetic-to-real gap is the main limitation; see the report. Run `python experiments.py` to repeat the baseline comparison.
 
 
 ### Testing the CNN on real images (no photography needed)
@@ -133,7 +134,7 @@ Dataset", where `0072_6224.jpg` means 6224) is scored with:
 python -m bill_watchdog.meter.testset evaluate-names  path/to/images
 ```
 The app also reads the meter photo of an uploaded bill and compares it with the billed present reading
-(you can correct the digits before checking).
+(type the digits yourself under **Show numbers**).
 
 ## Meter reading: current results
 The app shows the display it found and the CNN's reading, but never fills it in: type the digits yourself.

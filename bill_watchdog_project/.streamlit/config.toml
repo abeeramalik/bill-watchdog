@@ -8,3 +8,10 @@ gatherUsageStats = false      # no usage analytics from Streamlit
 
 [client]
 toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#005dc2"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef5fd"
+textColor = "#17324d"

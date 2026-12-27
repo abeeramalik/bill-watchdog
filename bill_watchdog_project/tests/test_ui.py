@@ -28,11 +28,10 @@ def test_manual_fields_appear_only_after_pressing_add_manually(app):
     assert app.number_input(key="in_units").value == 0
 
 
-def test_details_stay_hidden_until_asked_for(app):
+def test_read_details_show_without_a_button_and_numbers_stay_hidden(app):
     app.button(key="load_sample").click().run()
-    app.button(key="check").click().run()
-    assert not any("Line-by-line" in m.value for m in app.markdown)
-    app.button(key="details").click().run()
+    app.button(key="check").click().run()                      # works with the numbers hidden
+    assert not app.number_input
     assert any("Line-by-line" in m.value for m in app.markdown)
 
 
@@ -46,6 +45,7 @@ def test_sample_bill_needs_no_action_and_can_be_saved(app):
 
 def test_inflated_total_is_flagged_with_placeholder_letter(app):
     app.button(key="load_sample").click().run()
+    app.button(key="add_manual").click().run()
     app.number_input(key="in_grand").set_value(19056).run()
     app.button(key="check").click().run()
     assert any("Billing error" in e.value for e in app.error)
@@ -131,24 +131,24 @@ def test_sessions_do_not_share_history(tmp_path, monkeypatch):
 def test_the_user_is_told_which_rules_were_used_and_that_they_are_unverified(app):
     app.button(key="load_sample").click().run()
     app.button(key="check").click().run()
-    app.button(key="details").click().run()
     md = " ".join(m.value for m in app.markdown)
     assert "Not fully verified" in md and "slab_rates" in md and "nepra.org.pk" in md
 
 
 def test_a_month_with_no_rules_is_checked_on_arithmetic_only(app):
     app.button(key="load_sample").click().run()
+    app.button(key="add_manual").click().run()
     app.text_input(key="in_month").set_value("2027-03").run()
     app.button(key="check").click().run()
-    app.button(key="details").click().run()
     assert any("No tariff rules cover" in i.value for i in app.info)
     assert any("No action" in s.value for s in app.success)
 
 
 def test_loading_the_sample_tells_the_user_where_to_look(app):
     app.button(key="load_sample").click().run()
-    assert any("Sample bill loaded" in s.value and "Scroll down" in s.value for s in app.success)
-    assert app.number_input(key="in_units").value == 387          # the form below really was filled
+    assert any("Sample bill loaded" in s.value and "Check my bill" in s.value for s in app.success)
+    app.button(key="add_manual").click().run()
+    assert app.number_input(key="in_units").value == 387          # the hidden form really was filled
 
 
 def test_the_title_has_no_icon(app):

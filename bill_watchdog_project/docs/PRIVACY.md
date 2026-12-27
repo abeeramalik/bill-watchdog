@@ -7,7 +7,7 @@ This file is the text the public app shows under *Privacy details* (a test keeps
 **What happens to your bill**
 - The file is sent to this app's server, hosted by Streamlit Community Cloud (servers in the United States).
 - The text reader processes the whole page in the server's memory (it cannot skip your name and address), but the app keeps only the numbers it needs. A temporary copy of the file exists for the few seconds the reading takes and is deleted immediately.
-- Names, addresses, consumer IDs and meter numbers are never put into the form and never kept.
+- Your name, reference number and consumer ID are used only to fill in the complaint letter and are not saved. Addresses and meter numbers are not used.
 - The app has no accounts, keeps no database or file of your bills on the server's disk, and runs no ads or analytics of its own.
 
 **What is kept, and for how long**
@@ -18,7 +18,7 @@ This file is the text the public app shows under *Privacy details* (a test keeps
 - AI wording of the letter is switched off in this public app, so nothing is sent to any AI service.
 
 **Your part**
-- You do not need to include your name or address: cover them before uploading.
+- Your address is not needed. If you cover your name and reference number, fill them into the letter yourself.
 - Only upload bills you are entitled to see.
 - The result is a checking aid, not legal advice. Check every number against your paper bill before sending any complaint.
 

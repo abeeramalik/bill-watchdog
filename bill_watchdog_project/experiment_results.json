@@ -1,0 +1,138 @@
+[
+ {
+  "style": "original",
+  "level": 0.1,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0833,
+   "digit": 0.5538
+  },
+  "CNN v1": {
+   "whole": 1,
+   "digit": 1
+  },
+  "CNN v2": {
+   "whole": 1,
+   "digit": 1
+  }
+ },
+ {
+  "style": "original",
+  "level": 0.35,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.06,
+   "digit": 0.445
+  },
+  "CNN v1": {
+   "whole": 0.9933,
+   "digit": 0.9988
+  },
+  "CNN v2": {
+   "whole": 0.9933,
+   "digit": 0.9988
+  }
+ },
+ {
+  "style": "original",
+  "level": 0.6,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0333,
+   "digit": 0.2903
+  },
+  "CNN v1": {
+   "whole": 0.96,
+   "digit": 0.9922
+  },
+  "CNN v2": {
+   "whole": 0.95,
+   "digit": 0.9903
+  }
+ },
+ {
+  "style": "original",
+  "level": 0.9,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0133,
+   "digit": 0.1709
+  },
+  "CNN v1": {
+   "whole": 0.81,
+   "digit": 0.9532
+  },
+  "CNN v2": {
+   "whole": 0.83,
+   "digit": 0.9555
+  }
+ },
+ {
+  "style": "broad",
+  "level": 0.1,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0233,
+   "digit": 0.2675
+  },
+  "CNN v1": {
+   "whole": 0.8033,
+   "digit": 0.9585
+  },
+  "CNN v2": {
+   "whole": 0.9567,
+   "digit": 0.9899
+  }
+ },
+ {
+  "style": "broad",
+  "level": 0.35,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0033333333333333335,
+   "digit": 0.2027923280423281
+  },
+  "CNN v1": {
+   "whole": 0.7466666666666667,
+   "digit": 0.9326547619047623
+  },
+  "CNN v2": {
+   "whole": 0.8666666666666667,
+   "digit": 0.9702592592592595
+  }
+ },
+ {
+  "style": "broad",
+  "level": 0.6,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.006666666666666667,
+   "digit": 0.12478703703703699
+  },
+  "CNN v1": {
+   "whole": 0.58,
+   "digit": 0.840566137566138
+  },
+  "CNN v2": {
+   "whole": 0.6866666666666666,
+   "digit": 0.887587301587302
+  }
+ },
+ {
+  "style": "broad",
+  "level": 0.9,
+  "n": 300,
+  "Tesseract": {
+   "whole": 0.0033333333333333335,
+   "digit": 0.06886111111111111
+  },
+  "CNN v1": {
+   "whole": 0.37666666666666665,
+   "digit": 0.6716957671957673
+  },
+  "CNN v2": {
+   "whole": 0.4166666666666667,
+   "digit": 0.7173068783068782
+  }
+ }
+]

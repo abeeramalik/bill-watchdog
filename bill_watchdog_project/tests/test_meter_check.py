@@ -91,9 +91,10 @@ def test_the_screen_flags_a_reading_that_is_higher_than_the_meter(tmp_path, monk
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     at = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=30).run()
     at.button(key="load_sample").click().run()
+    at.button(key="add_manual").click().run()
     at.text_input(key="in_meter").set_value("1110355").run()            # sample bill: present reading 11103
     at.button(key="check").click().run()
-    at.button(key="details").click().run()
+    at.run()
     assert any("agrees with the billed present reading" in i.value for i in at.info)
     at.text_input(key="in_meter").set_value("1050055").run()            # the meter shows 10500, bill says 11103
     at.button(key="check").click().run()

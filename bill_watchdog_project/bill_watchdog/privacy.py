@@ -1,7 +1,7 @@
 """Privacy and safety for a public deployment.
 
 Principles
-  * collect the minimum: only NUMBERS are read from a bill; names and addresses are never kept
+  * collect the minimum: only NUMBERS are read from a bill; names and reference numbers are used only for the letter, never saved
   * keep nothing on the server: no accounts, no database, no stored files in public mode
   * be honest: the privacy text says what really happens (and what the host may still see)
   * never trust an upload: files are checked by their CONTENT, size and image dimensions
@@ -52,9 +52,10 @@ def short_notice(public):
     if public:
         return ("🔒 Public web app: your bill is processed on this app's server and is not saved. "
                 "Nothing is kept after you close the tab or press **Delete my data**. "
-                "Cover your name and address before uploading; only the numbers are needed.")
+                "Your name and reference number are read only to fill in the complaint letter.")
     return ("🔒 Everything runs on this computer. Bills are never uploaded anywhere. The text reader "
-            "sees the whole page in memory, but only the numbers are kept: names and addresses are not.")
+            "sees the whole page in memory. Only the numbers are saved; your name and reference number "
+            "are used just to fill in the letter.")
 
 
 def privacy_text(public, host="Streamlit Community Cloud (servers in the United States)",
@@ -77,7 +78,7 @@ def privacy_text(public, host="Streamlit Community Cloud (servers in the United 
         "- The text reader processes the whole page in the server's memory (it cannot skip your name and "
         "address), but the app keeps only the numbers it needs. A temporary copy of the file exists for "
         "the few seconds the reading takes and is deleted immediately.\n"
-        "- Names, addresses, consumer IDs and meter numbers are never put into the form and never kept.\n"
+        "- Your name, reference number and consumer ID are used only to fill in the complaint letter and are not saved. Addresses and meter numbers are not used.\n"
         "- The app has no accounts, keeps no database or file of your bills on the server's disk, and runs no ads or analytics of its own.\n\n"
         "**What is kept, and for how long**\n"
         "- What you type and any bills you 'save' live only in this browser session, in the server's "
@@ -87,7 +88,7 @@ def privacy_text(public, host="Streamlit Community Cloud (servers in the United 
         "**AI**\n"
         f"- {ai}\n\n"
         "**Your part**\n"
-        "- You do not need to include your name or address: cover them before uploading.\n"
+        "- Your address is not needed. If you cover your name and reference number, fill them into the letter yourself.\n"
         "- Only upload bills you are entitled to see.\n"
         "- The result is a checking aid, not legal advice. Check every number against your paper bill "
         "before sending any complaint.\n\n"
